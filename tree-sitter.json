@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "amdgpu_asm",
+      "camelcase": "AmdgpuAsm",
+      "title": "AmdgpuAsm",
+      "scope": "source.amdgpu_asm",
+      "file-types": [
+        "asm"
+      ],
+      "injection-regex": "^amdgpu_asm$",
+      "class-name": "TreeSitterAmdgpuAsm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "AMDGPU assembly grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Flakebi",
+        "email": "flakebi@t-online.de",
+        "url": ""
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/Flakebi/tree-sitter-amdgpu-asm",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
