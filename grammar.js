@@ -20,10 +20,10 @@ export default grammar({
     source_file: $ => repeat(
       seq(
         optional(choice(
-          $.instruction,
           $.delay_inst,
           $.branch_inst,
           $.label,
+          $.instruction,
         )),
         $._newline,
       ),
@@ -33,13 +33,26 @@ export default grammar({
     multiline_comment: _ => /\/\*([^*]|\*+[^/*])*\*+\//,
     _newline: _ => /\r?\n/,
 
-    num: _ => choice(
+    num: _ => token(choice(
       /0x[0-9a-fA-F]+/,
       /\d+/,
       /\d+\.\d+/,
-    ),
+    )),
 
     name: _ => token(prec(-1, /[a-zA-Z0-9_.]+/)),
+
+    branch_inst: $ => seq(
+      $.branch,
+      $.label_name,
+    ),
+
+    delay_inst: $ => seq(
+      $.delay,
+      choice(
+        repeat(seq($.operand, optional(','))),
+        repeat1($.delay_operands),
+      ),
+    ),
 
     instruction: $ => seq(
       choice(
@@ -51,30 +64,18 @@ export default grammar({
       repeat(seq($.operand, optional(','))),
     ),
 
+    // Higher priority than salu
+    wait: _ => token(prec(1, /s_wait[a-zA-Z0-9_]*/)),
+    delay: _ => token(prec(1, /s_delay[a-zA-Z0-9_]*/)),
+    branch: _ => token(prec(1, /s_(c?)branch[a-zA-Z0-9_]*/)),
     valu: _ => token(/v_[a-zA-Z0-9_]+/),
     salu: _ => token(/s_[a-zA-Z0-9_]+/),
-    // Higher priority than salu
-    wait: _ => token(prec(1, /s_wait[a-zA-Z0-9_]+/)),
-    delay: _ => token(prec(1, /s_delay[a-zA-Z0-9_]+/)),
     mem_op: _ => token(/(buffer|ds|flat|scratch|global|image)_[a-zA-Z0-9_]+/),
-    branch: _ => token(prec(1, /s_(c?)branch[a-zA-Z0-9_]+/)),
-
-    delay_inst: $ => seq(
-      $.delay,
-      choice(
-        repeat(seq($.operand, optional(','))),
-        repeat1($.delay_operands),
-      ),
-    ),
-
-    branch_inst: $ => seq(
-      $.branch,
-      $.label_name,
-    ),
 
     vgpr: $ => choice(/v[0-9]+/, seq('v', '[', $.num, ':', $.num, ']')),
     sgpr: $ => choice(/s[0-9]+/, seq('s', '[', $.num, ':', $.num, ']')),
     special_reg: _ => token(choice(
+      'm0',
       'exec',
       'exec_lo',
       'vcc',

@@ -190,11 +190,6 @@
     }
   },
   {
-    "type": "num",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "operand",
     "named": true,
     "fields": {},
@@ -348,6 +343,10 @@
   {
     "type": "null",
     "named": false
+  },
+  {
+    "type": "num",
+    "named": true
   },
   {
     "type": "off",

@@ -214,7 +214,7 @@ image_gather4_o v[0:3], v[0:2], s[0:7], s[8:11] dmask:0x1 dim:SQ_RSRC_IMG_2D
 named reg
 ================================================================================
 
-s_mov_b32 s4, vcc_lo
+s_mov_b32 m0, vcc_lo
 
 --------------------------------------------------------------------------------
 
@@ -222,7 +222,7 @@ s_mov_b32 s4, vcc_lo
   (instruction
     (salu)
     (operand
-      (sgpr))
+      (special_reg))
     (operand
       (special_reg))))
 
@@ -231,11 +231,16 @@ jump
 ================================================================================
 
 s_cbranch_execnz .LBB60_1
+s_branch label_abc123
 .LBB60_1:
 
 --------------------------------------------------------------------------------
 
 (source_file
+  (branch_inst
+    (branch)
+    (label_name
+      (name)))
   (branch_inst
     (branch)
     (label_name

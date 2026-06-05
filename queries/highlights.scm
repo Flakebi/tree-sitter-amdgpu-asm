@@ -1,5 +1,6 @@
 [
   (label)
+  (label_name)
 ] @label
 
 [

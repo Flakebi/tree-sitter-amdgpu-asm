@@ -15,10 +15,6 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "instruction"
-                  },
-                  {
-                    "type": "SYMBOL",
                     "name": "delay_inst"
                   },
                   {
@@ -28,6 +24,10 @@
                   {
                     "type": "SYMBOL",
                     "name": "label"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "instruction"
                   }
                 ]
               },
@@ -56,21 +56,24 @@
       "value": "\\r?\\n"
     },
     "num": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "PATTERN",
-          "value": "0x[0-9a-fA-F]+"
-        },
-        {
-          "type": "PATTERN",
-          "value": "\\d+"
-        },
-        {
-          "type": "PATTERN",
-          "value": "\\d+\\.\\d+"
-        }
-      ]
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "0x[0-9a-fA-F]+"
+          },
+          {
+            "type": "PATTERN",
+            "value": "\\d+"
+          },
+          {
+            "type": "PATTERN",
+            "value": "\\d+\\.\\d+"
+          }
+        ]
+      }
     },
     "name": {
       "type": "TOKEN",
@@ -82,6 +85,64 @@
           "value": "[a-zA-Z0-9_.]+"
         }
       }
+    },
+    "branch_inst": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "branch"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "label_name"
+        }
+      ]
+    },
+    "delay_inst": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "delay"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "operand"
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "REPEAT1",
+              "content": {
+                "type": "SYMBOL",
+                "name": "delay_operands"
+              }
+            }
+          ]
+        }
+      ]
     },
     "instruction": {
       "type": "SEQ",
@@ -133,6 +194,39 @@
         }
       ]
     },
+    "wait": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "s_wait[a-zA-Z0-9_]*"
+        }
+      }
+    },
+    "delay": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "s_delay[a-zA-Z0-9_]*"
+        }
+      }
+    },
+    "branch": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "s_(c?)branch[a-zA-Z0-9_]*"
+        }
+      }
+    },
     "valu": {
       "type": "TOKEN",
       "content": {
@@ -147,103 +241,12 @@
         "value": "s_[a-zA-Z0-9_]+"
       }
     },
-    "wait": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "s_wait[a-zA-Z0-9_]+"
-        }
-      }
-    },
-    "delay": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "s_delay[a-zA-Z0-9_]+"
-        }
-      }
-    },
     "mem_op": {
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
         "value": "(buffer|ds|flat|scratch|global|image)_[a-zA-Z0-9_]+"
       }
-    },
-    "branch": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "s_(c?)branch[a-zA-Z0-9_]+"
-        }
-      }
-    },
-    "delay_inst": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "delay"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "operand"
-                  },
-                  {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "STRING",
-                        "value": ","
-                      },
-                      {
-                        "type": "BLANK"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "type": "REPEAT1",
-              "content": {
-                "type": "SYMBOL",
-                "name": "delay_operands"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    "branch_inst": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "branch"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "label_name"
-        }
-      ]
     },
     "vgpr": {
       "type": "CHOICE",
@@ -326,6 +329,10 @@
       "content": {
         "type": "CHOICE",
         "members": [
+          {
+            "type": "STRING",
+            "value": "m0"
+          },
           {
             "type": "STRING",
             "value": "exec"

@@ -22,4 +22,6 @@ indent = { tab-width = 2, unit = "  " }
 name = "amdgpu-asm"
 source = { git = "https://github.com/Flakebi/tree-sitter-amdgpu-asm.git", rev = "b280792a138231d738b923bfb6a521d9aa8177c6" }
 ```
-And copy `queries/highlights.scm` into `~/.config/helix/runtime/queries/amdgpu-asm/highlights.scm`.
+Copy `queries/highlights.scm` into `~/.config/helix/runtime/queries/amdgpu-asm/highlights.scm`.
+
+And run `hx -g fetch && hx -g build `.
