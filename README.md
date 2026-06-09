@@ -20,7 +20,7 @@ indent = { tab-width = 2, unit = "  " }
 
 [[grammar]]
 name = "amdgpu-asm"
-source = { git = "https://github.com/Flakebi/tree-sitter-amdgpu-asm.git", rev = "b280792a138231d738b923bfb6a521d9aa8177c6" }
+source = { git = "https://github.com/Flakebi/tree-sitter-amdgpu-asm.git", rev = "db2df0a3a65889c5702ff501f19ddd560ff4b298" }
 ```
 Copy `queries/highlights.scm` into `~/.config/helix/runtime/queries/amdgpu-asm/highlights.scm`.
 
