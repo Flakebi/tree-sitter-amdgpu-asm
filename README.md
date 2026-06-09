@@ -13,7 +13,7 @@ To integrate into helix, add the following to your `languages.toml`:
 name = "amdgpu-asm"
 scope = "source.amdgpu-asm"
 injection-regex = "amdgpu"
-file-types = ["asm"]
+file-types = ["s"]
 block-comment-tokens = { start = "/*", end = "*/" }
 comment-tokens = ";"
 indent = { tab-width = 2, unit = "  " }

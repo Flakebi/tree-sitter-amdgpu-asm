@@ -23,6 +23,10 @@
                   },
                   {
                     "type": "SYMBOL",
+                    "name": "vopd_inst"
+                  },
+                  {
+                    "type": "SYMBOL",
                     "name": "label"
                   },
                   {
@@ -141,6 +145,23 @@
               }
             }
           ]
+        }
+      ]
+    },
+    "vopd_inst": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "instruction"
+        },
+        {
+          "type": "STRING",
+          "value": "::"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "instruction"
         }
       ]
     },

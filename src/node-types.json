@@ -267,6 +267,10 @@
         {
           "type": "label",
           "named": true
+        },
+        {
+          "type": "vopd_inst",
+          "named": true
         }
       ]
     }
@@ -287,6 +291,21 @@
     }
   },
   {
+    "type": "vopd_inst",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "instruction",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "(",
     "named": false
   },
@@ -300,6 +319,10 @@
   },
   {
     "type": ":",
+    "named": false
+  },
+  {
+    "type": "::",
     "named": false
   },
   {

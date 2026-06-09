@@ -22,6 +22,7 @@ export default grammar({
         optional(choice(
           $.delay_inst,
           $.branch_inst,
+          $.vopd_inst,
           $.label,
           $.instruction,
         )),
@@ -52,6 +53,12 @@ export default grammar({
         repeat(seq($.operand, optional(','))),
         repeat1($.delay_operands),
       ),
+    ),
+
+    vopd_inst: $ => seq(
+      $.instruction,
+      '::',
+      $.instruction,
     ),
 
     instruction: $ => seq(
